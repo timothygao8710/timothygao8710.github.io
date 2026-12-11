@@ -8,6 +8,7 @@ Problems here: https://pnw.na.icpc.global/problems/2026/real/index.html
 A:
 - Linear functions + Markov chain
 - We can make a poset of badness then note it really spans everything
+- Also why absolute ordering exists and comparator works, there is always a path between two nodes (bubble sort)
 
 B:
 - We only read in the last hour, scoreboard effect, 
