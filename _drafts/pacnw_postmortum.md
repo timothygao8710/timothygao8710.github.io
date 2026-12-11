@@ -9,6 +9,7 @@ A:
 - Linear functions + Markov chain
 - We can make a poset of badness then note it really spans everything
 - Also why absolute ordering exists and comparator works, there is always a path between two nodes (bubble sort)
+- Why DP is bad
 
 B:
 - We only read in the last hour, scoreboard effect, 
