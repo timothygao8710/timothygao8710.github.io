@@ -8,6 +8,7 @@ Initially all these abstract definitions that seem completely arbitrary (ahem, c
 
 One of the most beautiful proofs
 
+I will take a top-down approach, in order of how one might think of the proof, as opposed to a bottom-up approach, which might be cleaner and shorter
 
 A bunch of mountains
 
