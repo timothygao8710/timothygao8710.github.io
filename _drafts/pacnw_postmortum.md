@@ -6,10 +6,71 @@ Final scoreboard here: https://pnw.na.icpc.global/scoreboard/2026/real/index_D1.
 Problems here: https://pnw.na.icpc.global/problems/2026/real/index.html
 
 A:
-- Linear functions + Markov chain
-- We can make a poset of badness then note it really spans everything
-- Also why absolute ordering exists and comparator works, there is always a path between two nodes (bubble sort)
-- Why DP is bad
+
+- We can visualize this as a markov chain with three types of edges
+- First, absorb the probability of failure into the time to complete the task, we can rephrase it as "expected time to receive a verdict", which is either continue to the next node in the chain or restart from the first node.
+- Since N = 100, we may be inspired to try dynamic programming. Let E[n] be the expected time to reach the n-th node, then E[n+1] = E[n] + T_verdict + P_restart * E[n+1], rearranging, we get E[n+1] = E[n] * (1 - P_restart) + T_verdict / (1 - P_restart). But after playing around with the DP for a while, it's not clear how to consider all permutations in faster than Ω(2^N), as we need to keep track of which tasks have already been used and which have not. The reduced problem we are trying to solve is the following:
+
+| There are N cards in a deck that we can choose to play in any order. Card i multiplies our current score by m_i, then adds t_i to it. Starting with score 0, What is the minimum final score after playing all cards?
+
+- Let's consider the N = 2 case. We should play a before b iff m_b * t_a + t_b <= m_a * t_b + t_a <=> (m_b - 1) / t_b <= (m_a - 1) / t_a. Let's call the quantity (m - 1) / t = P_restart / T_verdict the "slope" of a card.
+
+- Note this statement also holds if a and b were two consecutive cards in a deck of N > 2 cards, i.e. ....ba.... -> ....ab.... is optimal. Note that however, our argument breaks down if b and a were not consecutive, wether we should swap them now depends on the cards between them.
+
+[poset image](https://codeforces.com/predownloaded/c2/68/c2685559f3fc6741b469b7e106d4b755193fd639.png)
+
+- Let's draw a node for each of the N! permutations. Then, if swapping two indices a = i, b = i+1 is optimal, let's draw a directed edge from the node of ....ab.... to the node of ....ba.... This creates a partially ordered set. As we noted in the previous bullet, there is not always an edge between any two nodes.
+
+- I claim 1) there exists a unique root (node with in-degree 0) 2) all nodes in the poset can be reached through some path starting from the root 3) the root is the permutation sorted in descending order of slope. The information that "slope" tells us is extremely local, but as it turns it, it is enough to force a unique global solution. 
+
+- Due to (2), the answer is just (3) because everything else is less optimal than it.
+
+- One way to construct this path is via bubble sort. Consider the card with the greatest slope, then, we can keep swapping it with the card before it until it becomes the first card. Each adjacent swap exists as an edge in the DAG (i has smaller slope than i+1 so this swap is optimal). Next, consider the card with the second greatest slope, keeping swapping forward until it becomes the second card in the deck, etc. 
+
+- I was being imprecise earlier, as there could be multiple cards with the same slope. Our argument only gives that the optimal ordering should be non-increasing in slope. But note that we may make arbitrary adjacent swaps, thus arbitrarily permutate, elements within the same slope group, since doing so does not affect our final score ((m_b - 1) / t_b == (m_a - 1) / t_a <=> m_b * t_a + t_b == m_a * t_b + t_a). Thus, all nodes with indegree 0 in the poset are valid answers giving the same final score.
+
+- Show code - Hide code - 
+#include <bits/stdc++.h>
+using namespace std;
+
+void run_testcase(){
+    int N; cin >> N;
+    vector<pair<double, double>> tasks(N); // T_verdict, P_restart
+    int bad = 0;
+    for(int i = 0; i<N; i++){
+        double time, success, fail, corrupt;
+		cin >> time >> success >> fail >> corrupt; 
+        tasks[i] = {time / (1 - fail / (success + fail + corrupt)), corrupt / (success + corrupt)};
+        if(success == 0) bad = 1;
+    }
+
+    if(bad){
+        cout << "impossible\n"; return; // cooked
+    }
+
+    sort(tasks.begin(), tasks.end(), [](pair<double, double> a, pair<double, double> b){
+        return a.second / a.first > b.second / b.first;
+    });
+
+    double En = 0;
+    for(auto [T_verdict, P_restart] : tasks){
+        En = (En + T_verdict) / (1 - P_restart);
+    }
+    cout << fixed << setprecision(16) << En << '\n';
+}
+
+int main(){
+  ios_base::sync_with_stdio(false); cin.tie(0);
+  
+  int T = 1;
+  cin >> T;
+  while(T--){
+    run_testcase();
+  }
+  
+  return 0;
+}
+
 
 B:
 - We only read in the last hour, scoreboard effect, 
