@@ -1,6 +1,6 @@
-PacNW Post-morterm
+PacNW Post-Morterm
 
-Recently competed at the ICPC PacNW regional contest with my teammates Sathvik Prasanna and Aryan Agrawal, team name Icy PCs (tourist reaction). We placed 1st in Berkeley and 3rd in the Pacific Northwest region of North America, under our coach Jelani Nelson. We were off to a slow start due to having technical difficulties with our setup, and initially wrong greedy solutions to M, C, and F, but pulled through in the middle thanks to clean implementations on problems M and L, and ending up spending the last hour on H despite having solutions for B and C.  
+Recently competed at the ICPC PacNW regional contest with my teammates Sathvik Prasanna and Aryan Agrawal, team name Icy PCs (tourist reaction). We placed 1st in Berkeley and 3rd in the Pacific Northwest region of North America, under our coach Jelani Nelson. We were off to a slow start due to having technical difficulties with our setup, and initially wrong greedy solutions to M, C, and F, but pulled through in the middle thanks to clean implementations on problems M and L, and ending up (regrettably) spending the last hour on H despite having solutions for B and C.  
 
 Final scoreboard here: https://pnw.na.icpc.global/scoreboard/2026/real/index_D1.html
 Problems here: https://pnw.na.icpc.global/problems/2026/real/index.html
@@ -9,7 +9,7 @@ A:
 
 - We can visualize this as a markov chain with three types of edges
 - First, let's absorb the probability of failure into the time to complete the task. We can rephrase it as "expected time to receive a verdict", which is either continue to the next node in the chain or restart from the first node.
-- Since N = 100, we may be inspired to try dynamic programming. Let E[n] be the expected time to reach the n-th node, then E[n+1] = E[n] + T_verdict + P_restart * E[n+1], rearranging, we get E[n+1] = E[n] * (1 - P_restart) + T_verdict / (1 - P_restart). But after playing around, it's not clear how to consider all permutations in faster than Ω(2^N), we need to keep track of which tasks have already been used and which haven't. The reduced problem:
+- Since N = 100, we may be inspired to try dynamic programming. Let E[n] be the expected time to reach the n-th node, then E[n+1] = E[n] + T_verdict + P_restart * E[n+1], rearranging, we get E[n+1] = E[n] * (1 - P_restart) + T_verdict / (1 - P_restart). But after playing around, it's not clear how to consider all permutations in faster than Ω(2^N), as we need to keep track of which tasks have already been used and which haven't. The reduced problem:
 
 | There are N cards in a deck that we can choose to play in any order. Card i multiplies our current score by m_i, then adds t_i to it. Starting with score 0, What is the minimum final score after playing all cards?
 
@@ -23,7 +23,7 @@ A:
 
 - I claim 1) there exists a unique root (node with in-degree 0) 2) all nodes in the poset can be reached through some path starting from the root 3) the root is the permutation sorted in descending order of slope. The information that "slope" tells us is extremely local, but as it turns it, it is enough to force a unique global solution. 
 
-- One way to construct this path is via bubble sort. Consider the card with the greatest slope, then, we can keep swapping it with the card before it until it becomes the first card. Each adjacent swap exists as an edge in the DAG (since i has smaller slope than i+1 so this swap is optimal). Next, consider the card with the second greatest slope, keeping swapping forward until it becomes the second card in the deck, etc. Note this really constructs the reverse path, but it shows that the "edges of badness" really spans everything.
+- One way to construct this path is via bubble sort. Consider the card with the greatest slope, then, we can keep swapping it with the card before it until it becomes the first card. Each adjacent swap exists as an edge in the DAG (since i has smaller slope than i+1 so this swap is optimal). Next, consider the card with the second greatest slope, keeping swapping forward until it becomes the second card in the deck, etc. Note this actually constructs the reverse path, but shows that the "edges of badness" really spans everything.
 
 - I was being imprecise earlier, as there could be multiple cards with the same slope. Our argument only gives that the optimal ordering should be non-increasing in slope. But note that we may make arbitrary adjacent swaps, thus arbitrarily permutate, elements within the same slope group, since doing so does not affect our final score ((m_b - 1) / t_b == (m_a - 1) / t_a <=> m_b * t_a + t_b == m_a * t_b + t_a). Thus, all nodes with indegree 0 in the poset are valid orderings giving the same final score.
 
@@ -71,14 +71,14 @@ int main(){
 
 
 B:
-- We only read in the last hour, scoreboard effect, 
+- We only read in the last hour, scoreboard effect, epsilon implementation details like the NAQ problem, TODO
 
 C:
 - The problem statement is super short so we thought this'd be easy, but a wrong greedy later we realized it might be flows. This ended up being the least solved problem in the set (also in the open division), so maybe it was good not to spend time on it in the last hour, despite thinking we had a solution
 - Each data center essentially gives us one constraint we have to satisfy - either its X or Y coordinate must be a cable. We need to satisfy all N constraints while turning on the least number of coordinates. This type of combinatorial optimization tastes a lot like flow or matching
 - Draw one node for each unique x coordinate, and each unique y coodinate. Construct a graph with 4 layers, the first layer is the source, the second layer is all the x coordinate nodes, the third layer is all the y coordinate nodes, the fourth layer is the sink. Now, for edges: draw an edge from the source to every X coordinate, draw an edge from every Y coordinate to the sink, and for each data center with coordiante (x_i, y_i), draw an edge from x_i (in the second layer) to y_i (in the third layer). Everything capacity 1.
-- Now, I claim the answer is just the min-cut in this graph. Note this graph encodes the condition of "X or Y" for each constraint, since at least one of the edges (S, X_i), (X_i, Y_i), (Y_i, T) must be cut. Instead of cutting the data center edge (X_i, Y_i), it's at least as good to cut its (S, X_i) or (Y_i, T) edge - in the feasible solution set (with minimum min-cut), there's always one that doesn't cut a data center edge. Alternatively, make capacity from 2nd to 3rd layer infinity. We just did practice on a very similar problem from 2025 Rocky Mountain regionals (problem B) the day before, so this construction felt pretty natural.
-- Unfortunately, it is not that simple. How to deal with the degenerate case all X, all Y (not connected)? And in fact, this is really the real difficulty of the problem. The thought we had was to use randomness.
+- Now, I claim the answer is just the min-cut in this graph. Note this graph encodes the condition of "X or Y" for each constraint, since at least one of the edges (S, X_i), (X_i, Y_i), (Y_i, T) must be cut. Instead of cutting the data center edge (X_i, Y_i), it's at least as good to cut its (S, X_i) or (Y_i, T) edge - in the feasible solution set (with minimum min-cut), there's always one that doesn't cut a data center edge. Alternatively, make capacity from 2nd to 3rd layer infinity. We just did practice on a very similar problem from [2025 Rocky Mountain regionals](https://rmc25.kattis.com/contests/rmc25/problems/buyingjerseys) the day before, so this construction felt pretty natural.
+- Unfortunately, it is not that simple. How to deal with the degenerate case all horizontal cables, or all vertical cables (cables are not connected)? And in fact, this is really the real difficulty of the problem. The thought we had was to use some kind of min-cost min-cut.
 - In the set of possible solutions with the minimum min cut, at most two are bad. There is only one all X's solution, and only one all Y's solution. So if there’s at least one good solution in the set of min cut solutions, there’s at least a 1/3 change of picking it if we pick randomly. This is also somewhat inspired by Aryan's random solution to a recent [practice problem](https://nacentral26.kattis.com/contests/nacentral26d1/problems/vacuumaround).
 - Otherwise if the min cut solution consists only of ‘bad’ solutions, the answer is X+1.
 - How do we randomly sample from the set of feasible min cut solutions? A: Randomize the costs for a min-cost min-cut! In particular, we can encode the "cost" for an edge as a fractional capacity: randomly generate a capacity [1, N] for each edge, get the sum S of all the edges. Still make all middle layer capacities infinity. Then, add S to every capacity. Running max-flow on this graph ensures the minimum number of edges is selected, but a random solution in the set of all feasible solutions attaining the minimum min-cut (in number of edges) is drawn each time.
@@ -87,26 +87,47 @@ C:
 
 D:
 - Misread for 30 minutes, didn’t realize the directed acyclic graph was a bunch of chains. On general DAG, we should be doing some kind of DP, locally greedy choices are not optimal, it might be worth it for a node to sacrifice itself to reveal child nodes that others on the frontier can use. After reading correctly the problem (as a bunch of chains) the solution is fairly obvious. There's a similar [problem](https://stats.egoi.org/tasks/ovenmasters/) from this year's EGOI.
-- It holds more generally that given a bunch of subproblem longest increasing sequences, we can always interleave them to get the global summed LIS (as long as elements are distinct). The ability to interleave them arbitrarily makes the subproblems "independent".
+- It holds more generally that given a bunch of subproblem longest increasing sequences, we can always interleave them to get the global summed LIS (as long as elements are distinct). The ability to interleave arbitrarily makes the subproblems "independent".
 - We can use the standard technique of proving upper bound, then by the above it’s always attainable
 
 F:
 
-- Really interesting problem. Given a tree which is initially infected at the root, every iteration any of its children is infected with probability 1/2, what is the expected number of layers of the tree with at least one infected?
+- Really interesting problem, my favorite of the set. Given a tree which is initially infected at the root, every iteration any of its children is infected with probability 1/2, what is the expected number of layers of the tree with at least one infected?
 
 [Looking up]()
 
-- If we look up, things aren't independent, depends on induced [virtual tree](https://usaco.guide/plat/VT) (red nodes). One thing I said to convince my teammate was: suppose the events that two nodes A and B are infected are independent, and LCA(A, B) is not the root. Then P(A|B) should be equal to P(A), but given B is infected, everything from the root to LCA(A, B) is infected, so the P(A|B) = 2^(depth of A - depth of LCA(A, B)) instead of 2^(depth of A).
+- If we look up, things aren't independent, depends on induced [virtual tree](https://usaco.guide/plat/VT) (red nodes). One thing I said to convince my teammate was: suppose the events that two nodes A and B are infected are independent, and LCA(A, B) is not the root. Then P(A|B) should be equal to P(A), but given B is infected, everything from the root to LCA(A, B) is infected, so the P(A|B) = (1/2)^(depth of A - depth of LCA(A, B)) instead of (1/2)^(depth of A).
 
 [Looking down]()
 
-- The key observation is that if we look down, things are nicely independent. In fact, this same core intuition underlies a lot of tree algorithms, like [DP on trees](https://codeforces.com/gym/106797/problem/B), and solutions to [CF2211E](https://codeforces.com/problemset/problem/2211/E) and [CF2245E](https://codeforces.com/problemset/problem/2245/E). More generally it relates to the intuition that doing things in reverse is often easier, even though it might not be the first thing we think of or how the problem was presented.
+- The key observation is that if we look down, things are nicely independent. In fact, this same core intuition underlies a lot of tree algorithms, like [DP on trees](https://codeforces.com/gym/106797/problem/B), and solutions to [CF2211E](https://codeforces.com/problemset/problem/2211/E) and [CF2245E](https://codeforces.com/problemset/problem/2245/E). More generally it relates to the intuition that doing things in [reverse](https://codeforces.com/problemset/problem/2239/C) is often easier, even though it might not be the first thing we think of or how the problem was presented.
 
-- For each node, maintain my own DP array of: for every depth for nodes in my subtree, what's the probability that at least one node in this depth is infected, given I'm infected? This can be easily computed by merging the DP arrays of all my children, taking care to use a global basis of powers of 2 and prefix sums to ensure transitions are sufficiently fast (see code),
+- For each node, maintain my own DP array of: for every depth for nodes in my subtree, what's the probability that at least one node in (at least) this depth is infected, given I'm infected? This can be easily computed by merging the DP arrays of all my children, taking care to use a global basis of powers of 2 and prefix sums to ensure transitions are sufficiently fast (see code). Once we have the root's DP array, tail sum finishes.
 
 - In fact, this small-to-large is O(N) instead of N log(N). Unlike regular small-to-large merging, a set of size A and a set of size B combine in min(A, B) time into a set of size max(A, B), not A + B. 
 
 -- show code hide code --
+#include <bits/stdc++.h>
+using namespace std;
+
+typedef long long ll;
+#define pb push_back
+#define sz(x) (int)(x).size()
+
+const ll mod = 998244353;
+
+ll binpow(ll base, ll pow){
+    ll ret = 1; base %= mod;
+    for(; pow > 0; pow >>= 1){
+        if(pow & 1) ret = ret * base % mod;
+        base = base * base % mod;
+    }
+    return ret;
+}
+
+ll inv(ll a){
+    return binpow(a, mod-2);
+}
 
 void run_testcase(){
     int N; cin >> N;
@@ -151,22 +172,38 @@ void run_testcase(){
     cout << (S + mod) % mod << '\n';
 }
 
+int main(){
+  ios_base::sync_with_stdio(false); cin.tie(0);
+  
+  int T = 1;
+  cin >> T;
+  while(T--){
+    run_testcase();
+  }
+  
+  return 0;
+}
+
+
+G:
+- Really troll problem
+- Make every edge have multiplicity 2, we're done thanks to Euler tour theorem
+- Scoreboard effect
+
+H:
+- TODO: Hashing
+
 J:
 - Initially feels hard as it can be quickly reduced to the general problem of doing this on a general graph, but this didn’t feel right as it also had a lot of solves
-- The edges on the boundaries have nice structure, as they can only point one direction. It feels optimal to jump in them first, which lets us reduce to a subproblem. If the first and second puddle both point to each other, it feels optimal to jump in the first puddle, because we can only jump in one of them, and jumping in the first one makes things easier for the rest of the puddles (it's at least as good).
-- The intuition to start with the boundaries is ubiquitous: [Math](https://mathematicalolympiads.wordpress.com/wp-content/uploads/2012/08/putnam-and-beyond.pdf#page=14), [AtCoder](https://atcoder.jp/contests/arc186/tasks/arc186_b), [CF](https://codeforces.com/contest/2245/problem/D2)
+- The edges on the boundaries have nice structure, as they can only point one direction (looking at [extremal elements](https://mathematicalolympiads.wordpress.com/wp-content/uploads/2012/08/putnam-and-beyond.pdf#page=14) of a set is [often]((https://atcoder.jp/contests/arc186/tasks/arc186_b)) [helpful](https://codeforces.com/contest/2245/problem/D2)). It feels optimal to jump in them first, which lets us reduce to a subproblem. If the first and second puddle both point to each other, it feels optimal to jump in the first puddle, because we can only jump in one of them, and jumping in the first one makes things easier for the rest of the puddles (it's at least as good). 
 - If we have a 11 for two adjacent puddles, we always jump in the first one, then solve the remaining subproblem (puddles[1:]) with the first puddle of the subproblem replaced with a 0. Otherwise for 00, 01, or 10, we can just ignore the first puddle or jump in it without consequence and continue with the rest / remaining subproblem.
 - In any case if we sweep from left to right, we can make the decision wether to jump in the puddle immediately. Turns out can be extended to a simple for loop solution, maybe half the length of the inteded solution, but the intended solution is pretty short as well
 - The intended solution is actually equivalent. An upper bound on the answer is for each strongly connected component of size N we can get ceil(N/2) jumps, then turns out there is always an ordering which attains the upper bound. The observation there is that SCCs are intervals in the array.
 
-G:
-- Really troll problem
-- Make every edge have multiplicity 2
-
 L:
-- Implementation problem, edge cases galore, quickly realized there were many cases to consider and hard to organize
+- Implementation problem, quickly realized there were many cases to consider and hard to organize
 - Instead, go for a N log(N) or N log^2(N) solution, solve a slightly more general problem, which ends up having a cleaner implementation with less edge cases to consider
-- For each team, maintain the interval of possibilities, if any intervals of possibilities overlap, then bad, otherwise good, and binary search for the answer (all the teams whose score is announced just has point interval). The only edge case to consider here is that to the left of the threshold, if threshold > 1 we can always do [a, a + rem], but if threshold = 1 exactly, the last team is actually uniquely determined to be [a + rem, a + rem]. In practice, we can sort an event array (or just keep track of the largest two events, avoiding a log factor)
+- For each team, maintain the interval of possibilities, if any intervals of possibilities overlap, then bad, otherwise good, and binary search for the answer (all the teams whose score is announced just has point interval). The only edge case to consider here is that if threshold > 1 (more than one team unannounced) we can always do [a, a + remaining], but if threshold = 1 exactly, the last team is actually uniquely determined to be [a + remaining, a + remaining]. In practice, we can sort an event array (or just keep track of the largest two events, avoiding a log factor)
 - Ended up being a lot cleaner than the editorial solution to implement, and helped avoid WAs, even though slower
 
 M:
