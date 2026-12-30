@@ -78,7 +78,7 @@ int main(){
 
 ## [C: Cable Management](https://pnw.na.icpc.global/problems/2026/real/C-Cablemanagement-1/C-Cablemanagement-1.pdf)
 
-The problem statement is super short so we thought it'd be easy, but one wrong greedy later we realized it might be cooked - indeed, it is. Each data center essentially gives us one constraint to satisfy - either its X or Y coordinate must be a cable line. We need to satisfy all $$N$$ constraints while turning on the least number of coordinates. This type of combinatorial optimization smells a lot like flow or matching:
+The problem statement is super short so we thought it'd be easy, but one wrong greedy later we realized it might be cooked (spoiler: it is). Each data center essentially gives us one constraint to satisfy - either its X or Y coordinate must be a cable line. We need to satisfy all $$N$$ constraints while turning on the least number of coordinates. This type of combinatorial optimization smells a lot like flow or matching:
 
 Draw one node for each unique x coordinate, and each unique y coordinate. Let's construct a graph with 4 layers:
 
