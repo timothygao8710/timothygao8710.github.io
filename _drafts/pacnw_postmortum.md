@@ -39,6 +39,9 @@ Recently competed at the ICPC PacNW regional contest with my teammates Sathvik P
 - This statement also holds if $$a$$ and $$b$$ were two consecutive cards in a deck of $$N > 2$$ cards, i.e. `....ba....` → `....ab....` is optimal (we should always make the swap). However, this is not true if $$b$$ and $$a$$ not consecutive, now it depends on the cards between them.
 
 ![poset image](https://codeforces.com/predownloaded/c2/68/c2685559f3fc6741b469b7e106d4b755193fd639.png)
+{: .kv-fig .medium}
+Poset example {: .kv-cap}
+
 
 - Let's draw one node for each of the $$N!$$ permutations. Then, if swapping two indices $$b = i$$, $$a = i+1$$ is optimal, let's draw a directed edge from the node `....ab....` to the node `....ba....` The resulting graph is a partially ordered set. As we noted in the previous bullet, there is not always an edge between any two nodes.
 
