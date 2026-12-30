@@ -7,7 +7,7 @@ tags: [algorithms]
 
 # PacNW Post-Mortem
 
-Last week at ICPC regionals, my team placed 1st at Berkeley and 3rd overall amoung 124 teams from 33 schools. I'm particularly proud of our team name, Icy PCs, which we thought of literally within 10 seconds of having to come up with a team name. Actually we had specifically requested "🥶🥶 PCs" to exemplify who we are as programmers, but were [unfortunately](https://raw.githubusercontent.com/timothygao8710/timothygao8710.github.io/master/assets/images/pacnw-2026/sadge.png) denied. Inspired by [Bruce Merry's ICPC Post-Mortems](https://blog.brucemerry.org.za/2025/01/icpc-world-finals-2024-solutions.html), this is the perfect excuse to make my blogs page a little longer. 
+Last week at ICPC regionals, my team placed 1st at Berkeley and 3rd overall, amoung 124 teams from 33 schools. I'm particularly proud of our team name, Icy PCs, which we thought of literally within 10 seconds of having to come up with a team name. Actually we had specifically requested "🥶🥶 PCs" to exemplify who we are as programmers, but were [unfortunately](https://raw.githubusercontent.com/timothygao8710/timothygao8710.github.io/master/assets/images/pacnw-2026/sadge.png) denied. Inspired by [Bruce Merry's ICPC Post-Mortems](https://blog.brucemerry.org.za/2025/01/icpc-world-finals-2024-solutions.html), this is the perfect excuse to make my blogs page a little longer. 
 
 ## [A: Agentic Development](https://pnw.na.icpc.global/problems/2026/real/A-Agenticdevelopment-1/A-Agenticdevelopment-1.pdf)
 
