@@ -48,7 +48,7 @@ where each $$r_i$$ is chosen so that $$B(x_i, 2r_i) \subseteq U$$ (and $$B(x_i, 
 
 - Consider any $$x \in K$$. Because it is covered by cover 1, it is distance at most $$r_{k_i}$$ from some $$x_{k_i}$$. Because ball $$k_i$$ is also in cover 2, $$B(x, r_{k_i}) \subseteq B(x_{k_i}, 2r_{k_i}) \subseteq U$$. Thus, we may move up to $$r_{k_i}$$ away from $$x$$ and still remain in $$U$$. If we let $$r = \min(r_{k_1}, r_{k_2}, \ldots, r_{k_n})$$, then $$r$$ is a "safe distance" for any $$x \in K$$: $$x + d \in U$$ for all $$\lvert d \rvert < r$$.
 
-This feels strange, that it is regardless of our choice of $$U$$ — it can be arbitrarily tight as long as it contains $$K$$ - the point is there is always a gap still.
+This feels strange, that it is regardless of our choice of $$U$$, that can be arbitrarily tight as long as it contains $$K$$, well there's still a gap - a common theme is “$$\epsilon > 0$$ is all you need”.
 
 ![Cover 1 (green) and cover 2 (blue) balls around points of K inside U, reduced to a finite subcover](/images/notes/analysis-prob/fig3_covers.png){: .kv-fig}
 
